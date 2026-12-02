@@ -836,6 +836,12 @@ html {
 .-mt-2 {
   margin-top: -0.5rem;
 }
+.mb-4 {
+  margin-bottom: 1rem;
+}
+.mt-12 {
+  margin-top: 3rem;
+}
 .block {
   display: block;
 }
@@ -1069,6 +1075,9 @@ html {
 .gap-1 {
   gap: 0.25rem;
 }
+.gap-5 {
+  gap: 1.25rem;
+}
 .space-y-2 > :not([hidden]) ~ :not([hidden]) {
   --tw-space-y-reverse: 0;
   margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
@@ -1140,6 +1149,9 @@ html {
 .border-b-2 {
   border-bottom-width: 2px;
 }
+.border-t {
+  border-top-width: 1px;
+}
 .border-dashed {
   border-style: dashed;
 }
@@ -1168,6 +1180,9 @@ html {
 }
 .border-gray-400\/0 {
   border-color: rgb(156 163 175 / 0);
+}
+.border-gray-700\/20 {
+  border-color: rgb(55 65 81 / 0.2);
 }
 .bg-\[color\:var\(--color-turquoise\)\] {
   background-color: var(--color-turquoise);
@@ -1245,6 +1260,12 @@ html {
   background-image: -webkit-gradient(linear, left top, left bottom, color-stop(30%, #F1efe2), color-stop(90%, #F3BEF1));
   background-image: -o-linear-gradient(top, #F1efe2 30%, #F3BEF1 90%);
   background-image: linear-gradient(to bottom, #F1efe2 30%, #F3BEF1 90%);
+}
+.fill-current {
+  fill: currentColor;
+}
+.stroke-current {
+  stroke: currentColor;
 }
 .p-4 {
   padding: 1rem;
@@ -1369,6 +1390,9 @@ html {
 }
 .pl-3 {
   padding-left: 0.75rem;
+}
+.pt-5 {
+  padding-top: 1.25rem;
 }
 .text-left {
   text-align: left;
@@ -1585,6 +1609,19 @@ html {
        -o-transition-duration: 150ms;
           transition-duration: 150ms;
 }
+.transition-colors {
+  -webkit-transition-property: color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;
+  transition-property: color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;
+  -o-transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;
+  -webkit-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+       -o-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+          transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-transition-duration: 150ms;
+       -o-transition-duration: 150ms;
+          transition-duration: 150ms;
+}
 .duration-500 {
   -webkit-transition-duration: 500ms;
        -o-transition-duration: 500ms;
@@ -1651,6 +1688,10 @@ html {
 .hover\:text-gray-800:hover {
   --tw-text-opacity: 1;
   color: rgb(31 41 55 / var(--tw-text-opacity));
+}
+.hover\:text-gray-700:hover {
+  --tw-text-opacity: 1;
+  color: rgb(55 65 81 / var(--tw-text-opacity));
 }
 .hover\:underline:hover {
   -webkit-text-decoration-line: underline;
@@ -1923,6 +1964,9 @@ html {
   .md\:gap-8 {
     gap: 2rem;
   }
+  .md\:gap-16 {
+    gap: 4rem;
+  }
   .md\:space-x-8 > :not([hidden]) ~ :not([hidden]) {
     --tw-space-x-reverse: 0;
     margin-right: calc(2rem * var(--tw-space-x-reverse));
@@ -1973,6 +2017,10 @@ html {
   .md\:py-32 {
     padding-top: 8rem;
     padding-bottom: 8rem;
+  }
+  .md\:px-16 {
+    padding-left: 4rem;
+    padding-right: 4rem;
   }
   .md\:pt-20 {
     padding-top: 5rem;

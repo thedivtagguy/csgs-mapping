@@ -3,6 +3,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap" rel="stylesheet">
 
 <script>
+import BlobBackground from "./BlobBackground.svelte";
+
   import MainButton from "./helpers/MainButton.svelte";
   import MainButton2 from "./helpers/MainButton2.svelte";
   import MainButton3 from "./helpers/MainButton3.svelte";
@@ -21,7 +23,7 @@
       url: "#events",
     },
     {
-      title: "Judgments",
+      title: "Afterlife of the Law",
       url: "#judgements",
     },
     {
@@ -36,45 +38,66 @@
   
   ];
   </script>
-
-<div class="container" style="z-index: 50;">
-  <section class="flex flex-col md:flex-row justify-between items-center gap-2 md:px-20">
+  <div class="intro-section">
+ <div class="background-layer">
+    <BlobBackground />
+  </div>
+<div
+  class="w-full max-w-7xl mx-auto pt-16 md:pt-20"
+  style="z-index: 50; margin-left: auto; margin-right: auto;"
+>
+  <section class="flex flex-col md:flex-row justify-between items-start gap-8 px-6 md:px-12">
 
     <!-- Left: Introductory text -->
     <div class="w-full md:w-1/2 text-left">
-      <div class="max-w-7xl">
-        <p class="md:mt-2 px-6 py-2 font-serif text-4xl font-normal leading-[1.25] text-gray-600">
-  A <span class="bg-yellow-300 text-gray-800 px-1">one-stop resource directory</span> on all things gender and sexuality in India
-</p>
- <p class="md:mt-2 px-6 py-2 font-serif text-sm font-normal leading-[1.25] text-gray-600">
-  The CSGS compiled an urgently needed archive on gender and sexuality studies in India called Mapping Sexuality in India in 2019, under the aegis of The Andrew Mellon Grant. This archive is a curated collection of major institutions, organisations, performances, judgements and individuals in the country working in these fields. Through such data visualisation, we aim to map the trends in research, culture and socio-politics over the last five decades. The archive is crucial for all researchers, activists, artists, policy-makers and all other stakeholders  in the field, in India, as well as international scholars and organisations who would like to work in India. The larger goal of the project is to continue being a living, breathing resource on gender and sexuality that only becomes more comprehensive over time and ensures easy accessibility. The Mapping Sexuality Archive is a knowledge companion which transgresses the conventional modes of cartography, knowledge and meaning-making. It uses mapping as an exercise of radical inclusion by advocating for varied voices, spaces, texts and readings. In a world focused on creating borders, boundaries, and walls for maps, we aim to create a space that inhabits multiplicities.
-</p>
+      <div class="max-w-3xl">
+        <p class="font-serif text-4xl font-normal leading-[1.25] text-gray-600">
+          A curated and mappable knowledge companion on gender and sexuality in India located at the triad of
+          <span class="bg-yellow-300 text-gray-800 px-1">art, academia and activism</span>
+          on all things gender and sexuality in India
+        </p>
       </div>
     </div>
 
     <!-- Right: Stacked buttons -->
     <div class="w-full md:w-1/2 flex flex-col items-center md:items-start gap-4 px-6 py-2">
-
       <div class="relative">
         <MainButton label={pages[3].title} link={pages[3].url} />
       </div>
-
       <div class="relative">
         <MainButton2 label={pages[4].title} link={pages[4].url} />
       </div>
-
       <div class="relative">
         <MainButton3 label={pages[5].title} link={pages[5].url} />
       </div>
-
     </div>
 
   </section>
 </div>
-
+</div>
 <style>
-.container {
-  overflow-y:  visible;
+.intro-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+    justify-content: center;
+
+  align-items: flex-start;
 }
+
+.background-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+
 </style>
 

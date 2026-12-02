@@ -64,9 +64,19 @@
     </button>
     <div class="hidden w-full md:block md:w-auto relative z-50" id="navbar-solid-bg">
       <ul
-        class="flex flex-col px-6 mt-4 rounded-lg md:flex-row md:space-x-4 md:mt-0 md:text-sm md:font-medium md:border-0 md:bg-transparent dark:bg-gray-800 justify-center items-center md:dark:bg-transparent dark:border-gray-700" style="z-index: 99990;"
+        class="flex flex-col px-6 mt-4 rounded-lg md:flex-row md:space-x-8 md:mt-0 md:text-sm md:font-medium md:border-0 md:bg-transparent dark:bg-gray-800 justify-center items-center md:dark:bg-transparent dark:border-gray-700"
+        style="z-index: 99990;"
       >
         <SearchForm />
+        <li>
+          <a
+            href="/resources"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block uppercase py-2 pr-2 pl-2 text-gray-700 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-[#79A5AE] md:p-0 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent"
+            >Resources</a
+          >
+        </li>
         <li>
           <div class="relative about-dropdown">
             <a
@@ -75,30 +85,32 @@
               class="block uppercase py-2 pr-2 pl-2 text-gray-700 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-[#79A5AE] md:p-0 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent"
             >
               About <!-- Chevron Icon -->
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      class="w-4 h-4 inline-block ml-1 transition-transform duration-300"
-      :class="aboutOpen ? 'rotate-180' : 'rotate-0'"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-    >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M19 9l-7 7-7-7"
-      />
-    </svg>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-4 h-4 inline-block ml-1 transition-transform duration-300"
+                :class="aboutOpen ? 'rotate-180' : 'rotate-0'"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
             </a>
 
             {#if aboutOpen}
-              <div class="absolute left-0 mt-2 w-40 border border-gray-200 rounded shadow-sm z-10000 bg-[linear-gradient(to_bottom,_#F1efe2_30%,_#F3BEF1_90%)]">
+              <div
+                class="absolute left-0 mt-2 w-40 border border-gray-200 rounded shadow-sm z-10000 bg-[linear-gradient(to_bottom,_#F1efe2_30%,_#F3BEF1_90%)]"
+              >
                 <a
                   href="/about"
                   class="block  py-2 pr-2 pl-2 text-gray-700 rounded hover:bg-white/20"
                 >
-                  About the Directory
+                  About the Archive
                 </a>
                 <a
                   href="/about qa"
@@ -110,12 +122,12 @@
             {/if}
           </div>
         </li>
-        
+
         <li>
           <a
             href="/contact"
             class="block uppercase py-2 pr-2 pl-2 text-gray-700 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-[#79A5AE] md:p-0 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent"
-            >Submit a resource</a
+            >Submit</a
           >
         </li>
       </ul>
@@ -127,7 +139,7 @@
   .searchbar {
     height: 40px;
   }
-  .relative .about-dropdown{
+  .relative .about-dropdown {
     z-index: 10000;
   }
 </style>

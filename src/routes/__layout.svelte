@@ -3,7 +3,7 @@
   export const router = true;
 </script>
 
-<main  class=" max-w-7xl mx-auto " id="content">
+<main  class=" max-w-100 mx-auto " id="content">
   <slot />
 </main>
 <style global>

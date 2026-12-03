@@ -38,8 +38,8 @@ import BlobBackground from "./BlobBackground.svelte";
   
   ];
   </script>
-  <div class="intro-section">
- <div class="background-layer">
+  <div class="intro-section w-full max-w-none ">
+ <div class="background-layer ">
     <BlobBackground />
   </div>
 <div

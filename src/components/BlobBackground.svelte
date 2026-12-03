@@ -40,7 +40,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow: visible;
   pointer-events: none;
 }
 .goo-layer {
@@ -57,8 +57,8 @@
 
   background: radial-gradient(
     circle,
-    #F67C8799 0%,
-    #F3BEF199 100%
+    #fcbac199 0%,
+    #fadcf899 100%
   );
 
   border-radius: 42% 58% 63% 37% / 45% 42% 58% 55%;

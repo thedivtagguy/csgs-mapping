@@ -717,6 +717,9 @@ html {
 .top-0 {
   top: 0px;
 }
+.left-1\/2 {
+  left: 50%;
+}
 .z-50 {
   z-index: 50;
 }
@@ -940,6 +943,9 @@ html {
 .w-\[200px\] {
   width: 200px;
 }
+.w-screen {
+  width: 100vw;
+}
 .max-w-5xl {
   max-width: 64rem;
 }
@@ -960,6 +966,9 @@ html {
   max-width: -moz-max-content;
   max-width: max-content;
 }
+.max-w-none {
+  max-width: none;
+}
 .flex-1 {
   -webkit-box-flex: 1;
           flex: 1 1 0%;
@@ -974,6 +983,11 @@ html {
 .grow {
   -webkit-box-flex: 1;
           flex-grow: 1;
+}
+.-translate-x-1\/2 {
+  --tw-translate-x: -50%;
+  -webkit-transform: var(--tw-transform);
+          transform: var(--tw-transform);
 }
 .rotate-180 {
   --tw-rotate: 180deg;

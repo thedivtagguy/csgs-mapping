@@ -54,7 +54,6 @@ import BlobBackground from "./BlobBackground.svelte";
         <p class="font-serif text-4xl font-normal leading-[1.25] text-gray-600">
           A curated and mappable knowledge companion on gender and sexuality in India located at the triad of
           <span class="bg-yellow-300 text-gray-800 px-1">art, academia and activism</span>
-          on all things gender and sexuality in India
         </p>
       </div>
     </div>

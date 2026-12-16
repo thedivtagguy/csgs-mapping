@@ -5,7 +5,7 @@
 </script>
 
 <script>
-  import AccordionSection from "$components/AccordionSection.svelte";
+  import AccordionSection from "$components/helpers/AccordionSection.svelte";
   import Footer from "$components/Footer.svelte";
   import Meta from "$components/Meta.svelte";
   import Home from "$components/Home.svelte";

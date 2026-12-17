@@ -67,8 +67,8 @@
 /* Blob 1 — bottom left */
 
 .blob1 {
-  width: 25vw;
-  height: 25vw;
+  width: 15vw;
+  height: 15vw;
   left: 5%;
   top: 65%;
 
@@ -93,8 +93,8 @@
 /* Blob 3 — right centre */
 
 .blob3 {
-  width: 22vw;
-  height: 22vw;
+  width: 11vw;
+  height: 11vw;
   left: 72%;
   top: 30%;
 
@@ -106,8 +106,8 @@
 /* Blob 4 — top right */
 
 .blob4 {
-  width: 15vw;
-  height: 15vw;
+  width: 12vw;
+  height: 12vw;
   left: 82%;
   top: 5%;
 
@@ -119,8 +119,8 @@
 /* Blob 5 — left centre */
 
 .blob5 {
-  width: 24vw;
-  height: 24vw;
+  width: 7vw;
+  height: 7vw;
   left: -12%;
   top: 35%;
 
@@ -132,8 +132,8 @@
 /* Blob 6 — bottom centre */
 
 .blob6 {
-  width: 20vw;
-  height: 20vw;
+  width: 13vw;
+  height: 13vw;
   left: 42%;
   top: 78%;
 

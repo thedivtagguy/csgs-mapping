@@ -41,7 +41,7 @@
 
   <AfterlifeOfTheLaw />
 
-  <section id="judgements">
+  <!-- <section id="judgements">
     <Judgements
       id="judge"
       modalContent={{
@@ -54,7 +54,7 @@
       title="judgments"
       dataset={judge}
     />
-  </section>
+  </section> -->
 
   <section id="qa">
     <QA
@@ -92,8 +92,8 @@
 <style>
   .container {
     width: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 50vh;
+    min-height: 50dvh;
     position: relative;
     margin: 0;
     padding: 0;
@@ -101,8 +101,8 @@
 
   .box {
     width: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 50vh;
+    min-height: 50dvh;
     position: absolute;
     top: 0;
     left: 0;

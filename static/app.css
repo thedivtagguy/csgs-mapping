@@ -1460,6 +1460,10 @@ html {
   padding-left: 1.25rem;
   padding-right: 1.25rem;
 }
+.py-20 {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
 .pb-5 {
   padding-bottom: 1.25rem;
 }
@@ -1661,6 +1665,9 @@ html {
 }
 .opacity-20 {
   opacity: 0.2;
+}
+.opacity-25 {
+  opacity: 0.25;
 }
 .shadow-lg {
   --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
@@ -2096,6 +2103,9 @@ html {
   .md\:gap-8 {
     gap: 2rem;
   }
+  .md\:gap-1 {
+    gap: 0.25rem;
+  }
   .md\:space-x-8 > :not([hidden]) ~ :not([hidden]) {
     --tw-space-x-reverse: 0;
     margin-right: calc(2rem * var(--tw-space-x-reverse));
@@ -2154,6 +2164,10 @@ html {
   .md\:py-32 {
     padding-top: 8rem;
     padding-bottom: 8rem;
+  }
+  .md\:px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
   .md\:pt-20 {
     padding-top: 5rem;

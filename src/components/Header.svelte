@@ -78,7 +78,7 @@ import BlobBackground from "./BlobBackground.svelte";
 .intro-section {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  min-height: 50vh;
   
   overflow: hidden;
   isolation: isolate;

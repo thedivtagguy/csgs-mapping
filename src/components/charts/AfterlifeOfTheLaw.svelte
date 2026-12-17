@@ -1,4 +1,5 @@
 <script>
+  import { onMount } from "svelte";
   import AccordionSection from "../helpers/AccordionSection.svelte";
   import ModalOpen from "../modal/ModalOpen.svelte";
   import judgements from "$data/indices/judgements.csv.json";
@@ -7,6 +8,11 @@
   let innerWidth = 1024;
   let openEraIndex = 0; // "Post 2010" open by default
   let selectedKeyword = "All keywords";
+  let mounted = false;
+
+  onMount(() => {
+    mounted = true;
+  });
 
   $: eraOrientation = innerWidth >= 768 ? "vertical" : "horizontal";
 
@@ -194,7 +200,7 @@
                       {#if isAbove}
                         <!-- Content sits above the node dot -->
                         <div class="flex flex-col items-center mb-1.5 transition-transform duration-200 group-hover:scale-105">
-                          {#if item.asset}
+                          {#if mounted && item.asset}
                             <img
                               src={item.asset}
                               alt={item.judgement}
@@ -223,7 +229,7 @@
                             : 'bg-gray-800'}"
                         ></span>
                         <div class="flex flex-col items-center transition-transform duration-200 group-hover:scale-105">
-                          {#if item.asset}
+                          {#if mounted && item.asset}
                             <img
                               src={item.asset}
                               alt={item.judgement}
@@ -261,7 +267,7 @@
                     <!-- Horizontal stem + dot on mobile -->
                     <span class="absolute -left-4 w-3 h-[1px] bg-gray-400"></span>
                     <span class="w-2 h-2 rounded-full bg-gray-800 shrink-0"></span>
-                    {#if item.asset}
+                    {#if mounted && item.asset}
                       <img src={item.asset} alt={item.judgement} class="w-8 h-8 object-contain shrink-0" />
                     {/if}
                     <div>

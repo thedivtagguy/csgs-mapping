@@ -5,6 +5,7 @@
   export let open = false;
   export let orientation = "horizontal"; // "horizontal" | "vertical"
   export let onToggle = () => {};
+  export let lineColor = "#d1d5db"; // default gray-300
 
   $: isVertical = orientation === "vertical";
 </script>
@@ -36,8 +37,12 @@
         </svg>
       </div>
 
-      <!-- Thin 1px horizontal line directly under the subheading row -->
-      <div class="thin-line-h" aria-hidden="true"></div>
+      <!-- Thicker horizontal line directly under the subheading row -->
+      <div
+        class="thin-line-h"
+        style:background-color={lineColor}
+        aria-hidden="true"
+      ></div>
     </button>
 
     {#if open}
@@ -76,8 +81,12 @@
         </svg>
       </div>
 
-      <!-- Thin 1px vertical line beside the subheading column -->
-      <div class="thin-line-v" aria-hidden="true"></div>
+      <!-- Thicker vertical line beside the subheading column -->
+      <div
+        class="thin-line-v"
+        style:background-color={lineColor}
+        aria-hidden="true"
+      ></div>
     </button>
 
     {#if open}
@@ -94,14 +103,14 @@
 <style>
   .thin-line-h {
     width: 100%;
-    height: 1px;
-    background-color: #d1d5db; /* gray-300 */
+    height: 3px;
+    background-color: #d1d5db; /* fallback */
   }
 
   .thin-line-v {
-    width: 1px;
+    width: 3px;
     align-self: stretch;
-    background-color: #d1d5db; /* gray-300 */
+    background-color: #d1d5db; /* fallback */
   }
 
   .vertical-heading {

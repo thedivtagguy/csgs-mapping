@@ -69,13 +69,7 @@
         <p class="whitespace-pre-line mx-auto text-gray-500">
         The Centre for Studies in Gender and Sexuality (CSGS) was established at Ashoka University in 2015, and is one of the Centres of Excellence at the university. It is the first Centre of its kind in India to study the spectrum of questions relating to both gender and sexuality. The mandate of the Centre is to take seriously the multiplicity of norms, identities, issues, practices, and movements in the broad spheres covered by both gender and sexuality. Our engagement with these fields takes place through invited talks, international conferences, published articles, research fellowships and multiple workshops.
 
-          Project Lead: Samreen Mushtaq
-          Research Assistants: Yanam Bage, with support from Varun Tiwari
-          Project Contributors: Shreyashi Sharma, Srija, Neel
-          Data Visualisation and Design by: <a href="https://www.nithyasubramanian.com/" target="_blank" rel="noopener noreferrer" class="underline"
-            >Nithya Subramanian</a> and <a href="https://thedivtagguy.com/" target="_blank" rel="noopener noreferrer" class="underline"
-            >Aman Bhargava</a
-          >
+          
         </p>
       </AccordionSection>
     </div>

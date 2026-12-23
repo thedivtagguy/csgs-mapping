@@ -6,7 +6,7 @@
 
   let modal;
   let innerWidth = 1024;
-  let openEraIndex = 0; // "Post 2020" open by default
+  let openEraIndex = 1; // "2024-2025" open by default
   let selectedKeyword = "All keywords";
   let mounted = false;
 
@@ -33,7 +33,7 @@
     // Most recent judgement first, going backwards
     .sort((a, b) => b.numericYear - a.numericYear);
 
-  // Build unique keyword list matching Judgements copy.svelte
+  // Build unique keyword list
   const keywords = [
     "All keywords",
     ...new Set(allJudgements.map((d) => d.keyword?.trim()).filter(Boolean))
@@ -47,17 +47,18 @@
     link: "link"
   };
 
-  const eras = [
-    { title: "Post 2020", minYear: 2020, maxYear: 9999 },
-    { title: "2010–2019", minYear: 2010, maxYear: 2019 },
-    { title: "2000–2009", minYear: 2000, maxYear: 2009 },
-    { title: "1990–1999", minYear: 1990, maxYear: 1999 },
-    { title: "1980–1989", minYear: 1980, maxYear: 1989 },
-    { title: "1970–1979", minYear: 1970, maxYear: 1979 },
-    { title: "1960–1969", minYear: 1960, maxYear: 1969 }
+const eras = [
+    { title: "2026 and beyond", minYear: 2026, maxYear: 9999, lineColor: "#F3DF8C" },
+    { title: "2024–2025", minYear: 2024, maxYear: 2025, lineColor: "#C2DF97" },
+    { title: "2022–2023", minYear: 2022, maxYear: 2023, lineColor: "#F67C87" },
+    { title: "2020–2021", minYear: 2020, maxYear: 2021, lineColor: "#F3BEF1" },
+    { title: "2010–2019", minYear: 2010, maxYear: 2019, lineColor: "#F7B289" },
+    { title: "2000–2009", minYear: 2000, maxYear: 2009, lineColor: "#D1BB80" },
+    { title: "1990–1999", minYear: 1990, maxYear: 1999, lineColor: "#D08C87" },
+    { title: "Before 1990", minYear: 0, maxYear: 1989, lineColor: "#A8DCC6" }
   ];
 
-  // Reactively compute items and keyword match counts for EVERY decade
+  // Reactively compute items and keyword match counts for EVERY era
   $: erasWithJudgements = eras.map((era) => {
     const items = allJudgements.filter(
       (j) => j.numericYear >= era.minYear && j.numericYear <= era.maxYear
@@ -129,13 +130,14 @@
         data-has-match={hasKeywordMatch}
       >
         <AccordionSection
-          title={selectedKeyword !== "All keywords"
-            ? `${era.title} (${era.matchingCount})`
-            : era.title}
-          orientation={eraOrientation}
-          open={openEraIndex === i}
-          onToggle={() => toggleEra(i)}
-        >
+  title={selectedKeyword !== "All keywords"
+    ? `${era.title} (${era.matchingCount})`
+    : era.title}
+  orientation={eraOrientation}
+  open={openEraIndex === i}
+   lineColor={era.lineColor}
+  onToggle={() => toggleEra(i)}
+>
           <div class="w-full h-full flex flex-col justify-between py-2 overflow-hidden">
             <!-- Top metadata bar -->
             <div class="flex items-center justify-between text-xs uppercase tracking-wider text-gray-500">
@@ -154,73 +156,88 @@
                 No judgements recorded in this period.
               </div>
             {:else}
-              <!-- Desktop: Full-fit straight-line timeline (no horizontal scroll) -->
-              <div class="hidden md:block relative w-full flex-1 my-4">
-                <!-- Center straight horizontal axis line -->
-                <div
-                  class="absolute left-4 right-4 top-1/2 -translate-y-1/2 h-[1px] bg-gray-400 transition-opacity duration-200 {selectedKeyword !==
-                  'All keywords'
-                    ? 'opacity-20'
-                    : 'opacity-100'}"
-                  aria-hidden="true"
-                ></div>
-
-                {#each era.items as item, idx}
-                  {@const isMatch =
-                    selectedKeyword === "All keywords" ||
-                    item.keyword?.trim() === selectedKeyword}
-                  {@const isAbove = idx % 2 === 0}
-                  <!-- 3 wider-spaced stem lengths above and below the axis -->
-                  {@const stemHeights = [75, 165, 255]}
-                  {@const tier = Math.floor(idx / 2) % 3}
-                  {@const stemHeight = stemHeights[tier]}
-                  {@const leftPercent = ((idx + 0.5) / era.items.length) * 100}
-
+              <!-- Desktop: Horizontal scroll fallback when crowded -->
+<!-- Change 95 to adjust spacing between stems (lower = tighter, higher = wider) -->
+{@const minTrackWidth = era.items.length * 36}
+<div class="hidden md:block w-full flex-1 my-4 overflow-x-auto overflow-y-hidden">
+  <div class="relative h-full" style:min-width="{minTrackWidth}px">
+                  <!-- Center straight horizontal axis line -->
                   <div
-                    style:left="{leftPercent}%"
-                    class="absolute top-1/2 -translate-x-1/2 transition-opacity duration-200 {isMatch
-                      ? 'z-10 hover:z-30'
-                      : 'pointer-events-none z-0'}"
-                  >
-                    <!-- Vertical stem linking the straight axis line to the center of the button -->
-                    <div
-                      style:height="{stemHeight}px"
-                      class="w-[1px] bg-gray-400 mx-auto transition-opacity duration-200 {isAbove
-                        ? '-translate-y-full'
-                        : 'translate-y-0'} {selectedKeyword !== 'All keywords'
-                        ? 'opacity-15'
-                        : 'opacity-100'}"
-                      aria-hidden="true"
-                    ></div>
+                    class="absolute left-4 right-4 top-1/2 -translate-y-1/2 h-[1px] bg-gray-400 transition-opacity duration-200 {selectedKeyword !==
+                    'All keywords'
+                      ? 'opacity-20'
+                      : 'opacity-100'}"
+                    aria-hidden="true"
+                  ></div>
 
-                    <!-- Button centered directly over the end of the vertical stem, text on top -->
-                    <button
-                      type="button"
-                      on:click={() => handleNodeClick(item)}
-                      disabled={!isMatch}
-                      style:top="{isAbove ? -stemHeight : stemHeight}px"
-                      class="group absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center w-28 lg:w-32 p-1 text-center cursor-pointer focus:outline-none transition-opacity duration-200 {isMatch
-                        ? 'opacity-100'
-                        : 'opacity-15'}"
+                  {#each era.items as item, idx}
+                    {@const isMatch =
+                      selectedKeyword === "All keywords" ||
+                      item.keyword?.trim() === selectedKeyword}
+                    {@const isAbove = idx % 2 === 0}
+                    <!-- 3 stem lengths above and below the axis -->
+                    {@const stemHeights = [60, 145, 230]}
+                    {@const tier = Math.floor(idx / 2) % 3}
+                    {@const stemHeight = stemHeights[tier]}
+                    {@const leftPercent = ((idx + 0.5) / era.items.length) * 100}
+
+                    <div
+                      style:left="{leftPercent}%"
+                      class="absolute top-1/2 -translate-x-1/2 transition-opacity duration-200 {isMatch
+                        ? 'z-10 hover:z-30'
+                        : 'pointer-events-none z-0'}"
                     >
-                      <div class="flex flex-col items-center transition-transform duration-200 group-hover:scale-105">
-                        <span class="text-[10px] font-semibold text-gray-800 leading-tight">
-                          {item.year}
-                        </span>
-                        <span class="text-[10px] leading-tight text-gray-700 line-clamp-2 mb-1">
-                          {item.judgement}
-                        </span>
-                        {#if mounted && item.asset}
-                          <img
-                            src={item.asset}
-                            alt={item.judgement}
-                            class="w-8 h-8 object-contain group-hover:drop-shadow"
-                          />
-                        {/if}
-                      </div>
-                    </button>
-                  </div>
-                {/each}
+                      <!-- Vertical stem linking the straight axis line to the center of the button -->
+                      <div
+                        style:height="{stemHeight}px"
+                        class="w-[1px] bg-gray-400 mx-auto transition-opacity duration-200 {isAbove
+                          ? '-translate-y-full'
+                          : 'translate-y-0'} {selectedKeyword !== 'All keywords'
+                          ? 'opacity-15'
+                          : 'opacity-100'}"
+                        aria-hidden="true"
+                      ></div>
+
+                      <!-- Button pinned to the exact end of the vertical stem -->
+                      <button
+                        type="button"
+                        on:click={() => handleNodeClick(item)}
+                        disabled={!isMatch}
+                        style:top="{isAbove ? -stemHeight : stemHeight}px"
+                        class="group absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 cursor-pointer focus:outline-none transition-opacity duration-200 {isMatch
+                          ? 'opacity-100'
+                          : 'opacity-15'}"
+                      >
+                        <!-- ADJUST BUTTON / ICON SIZE HERE (e.g. w-14 h-14) -->
+                        <div class="relative flex items-center justify-center w-14 h-14 rounded-full bg-transparent transition-transform duration-200 group-hover:scale-110">
+                          {#if mounted && item.asset}
+                            <img
+                              src={item.asset}
+                              alt={item.judgement}
+                              class="w-12 h-12 object-contain group-hover:drop-shadow"
+                            />
+                          {:else}
+                            <span class="w-4 h-4 rounded-full bg-gray-700 group-hover:bg-black"></span>
+                          {/if}
+                        </div>
+
+                        <!-- Text label: positioned ABOVE button on top half, BELOW button on bottom half -->
+                        <div
+                          class="absolute left-1/2 -translate-x-1/2 w-36 text-center pointer-events-none {isAbove
+                            ? 'bottom-full mb-1.5'
+                            : 'top-full mt-1.5'}"
+                        >
+                          <div class="text-[11px] font-semibold text-gray-800 leading-tight">
+                            {item.year}
+                          </div>
+                          <div class="text-[10px] leading-tight text-gray-700 line-clamp-2">
+                            {item.judgement}
+                          </div>
+                        </div>
+                      </button>
+                    </div>
+                  {/each}
+                </div>
               </div>
 
               <!-- Mobile: Vertical timeline list -->
@@ -254,7 +271,7 @@
                       <img
                         src={item.asset}
                         alt={item.judgement}
-                        class="relative z-10 w-8 h-8 object-contain shrink-0"
+                        class="relative z-10 w-10 h-10 object-contain shrink-0"
                       />
                     {/if}
                     <div>
